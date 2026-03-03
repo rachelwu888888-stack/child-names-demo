@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 标题区域 -->
+        <header class="header">
+            <h1>🎨 儿童识字小报生成器</h1>
+            <p class="subtitle">选择主题，一键生成精美的识字小报</p>
+        </header>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- API Key 输入区域 -->
+            <section class="api-key-section">
+                <div class="form-group">
+                    <label for="api-key-input">🔑 API Key：</label>
+                    <div class="api-key-wrapper">
+                        <input type="password" id="api-key-input" placeholder="请输入您的 API Key" />
+                        <button type="button" id="toggle-api-key" class="toggle-btn" title="显示/隐藏">👁️</button>
+                    </div>
+                    <p class="hint">获取 API Key：<a href="https://kie.ai/api-key" target="_blank">https://kie.ai/api-key</a></p>
+                </div>
+            </section>
+
+            <!-- 输入表单 -->
+            <section class="input-section">
+                <div class="form-group">
+                    <label for="theme-select">📌 选择主题：</label>
+                    <select id="theme-select">
+                        <option value="">-- 请选择主题 --</option>
+                        <!-- 选项将由 JavaScript 动态填充 -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="title-select">📰 选择标题：</label>
+                    <select id="title-select">
+                        <option value="">-- 请先选择主题 --</option>
+                    </select>
+                    <input type="text" id="title-custom" placeholder="或输入自定义标题" style="margin-top: 10px;" />
+                </div>
+
+                <!-- 词汇预览区域（只读） -->
+                <div class="vocabulary-section">
+                    <h3>📝 词汇预览</h3>
+                    <p class="hint">以下是将要生成的词汇标签</p>
+
+                    <div class="vocab-group">
+                        <label>核心角色与设施：</label>
+                        <div id="vocab-core-display" class="vocab-display"></div>
+                    </div>
+
+                    <div class="vocab-group">
+                        <label>常见物品/工具：</label>
+                        <div id="vocab-items-display" class="vocab-display"></div>
+                    </div>
+
+                    <div class="vocab-group">
+                        <label>环境与装饰：</label>
+                        <div id="vocab-environment-display" class="vocab-display"></div>
+                    </div>
+                </div>
+
+                <!-- 生成按钮 -->
+                <button id="generate-btn" class="generate-btn">
+                    <span class="btn-text">🚀 生成识字小报</span>
+                    <span class="btn-loading" style="display: none;">
+                        <span class="spinner"></span>
+                        生成中...
+                    </span>
+                </button>
+            </section>
+
+            <!-- 状态显示区域 -->
+            <section class="status-section" id="status-section" style="display: none;">
+                <div class="status-box">
+                    <span class="status-icon">⏳</span>
+                    <span id="status-text">准备中...</span>
+                </div>
+            </section>
+
+            <!-- 结果展示区域 -->
+            <section class="result-section" id="result-section" style="display: none;">
+                <h3>🖼️ 场景图片（无文字）</h3>
+                <div class="result-image-container">
+                    <img id="result-image" src="" alt="生成的场景图片" />
+                </div>
+                <p class="hint">👆 请在下方编辑器中添加和调整中文标签</p>
+            </section>
+
+            <!-- 标签编辑区域 -->
+            <section class="label-editor-section" id="label-editor-section" style="display: none;">
+                <h3>🏷️ 添加中文标签</h3>
+                <p class="hint">拖拽标签到合适的位置，然后点击"合成并下载"</p>
+
+                <div class="editor-container">
+                    <div class="canvas-container">
+                        <canvas id="label-canvas"></canvas>
+                    </div>
+                    <div class="label-sidebar">
+                        <h4>标签列表</h4>
+                        <div id="label-list" class="label-list"></div>
+                        <div class="editor-actions">
+                            <button id="apply-labels-btn" class="apply-btn">✨ 应用标签</button>
+                            <button id="final-download-btn" class="download-btn" style="display: none;">
+                                📥 合成并下载
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="regenerate-area">
+                    <button id="regenerate-btn" class="secondary-btn">
+                        🔄 重新生成场景
+                    </button>
+                </div>
+            </section>
+
+            <!-- 错误显示区域 -->
+            <section class="error-section" id="error-section" style="display: none;">
+                <div class="error-box">
+                    <span class="error-icon">❌</span>
+                    <span id="error-text">发生错误</span>
+                </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>Powered by Nano Banana API | 适合 5-9 岁儿童</p>
+        </footer>
+    </div>
+
+    <!-- 引入脚本 -->
+    <script src="config.js"></script>
+    <script src="vocabulary.js"></script>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
